@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Cheick Abdramane Sidibé — Data Engineer et développeur full stack à Abidjan. Reconnaissance faciale, vision par ordinateur, API et applications mobiles.">
 <meta property="og:title" content="Cheick Abdramane Sidibé — Data Engineer & Développeur Full Stack">
-<meta property="og:description" content="Portfolio : MYFACE, CacaoVision, CIMBBA, Interprète audio. Abidjan, Côte d'Ivoire.">
+<meta property="og:description" content="Portfolio : MYFACE, CacaoVision, Baccalauréat, CIMBBA, Interprète audio. Abidjan, Côte d'Ivoire.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#06080D">
 <style>:root{color-scheme:dark}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
@@ -333,7 +333,7 @@ footer{border-top:1px solid var(--line);padding-block:26px 44px;font-family:var(
         <a class="btn" href="#realisations">Mes projets <span class="arr">↗</span></a>
       </div>
       <div class="hero-foot">
-        <div class="stat-inline"><b>6</b><span>projets livrés</span></div>
+        <div class="stat-inline"><b>7</b><span>projets livrés</span></div>
         <div class="stat-inline"><b>3</b><span>entreprises</span></div>
         <div class="socials">
           <a href="https://www.linkedin.com/in/cheick-sidibe27" aria-label="LinkedIn"><svg><use href="#so-li"/></svg></a>
@@ -501,8 +501,8 @@ footer{border-top:1px solid var(--line);padding-block:26px 44px;font-family:var(
 <section class="sec" id="realisations"><div class="wrap">
   <div class="sec-head center">
     <p class="eyebrow">Portfolio</p>
-    <h2><span class="det"><span class="conf">0.99</span>Quatre projets, de bout en bout</span></h2>
-    <p class="lead">Quatre projets livrés, du modèle d'apprentissage jusqu'à l'interface utilisée sur le terrain.</p>
+    <h2><span class="det"><span class="conf">0.99</span>Cinq projets, de bout en bout</span></h2>
+    <p class="lead">Cinq projets livrés, du modèle d'apprentissage jusqu'à l'interface utilisée sur le terrain.</p>
   </div>
 
   <div class="works">
@@ -543,6 +543,25 @@ footer{border-top:1px solid var(--line);padding-block:26px 44px;font-family:var(
       </div>
     </article>
 
+    <article class="work" style="--c:var(--am)">
+      <a class="shot affiche" href="https://bac-ivoire.onrender.com" aria-label="Jouer à Baccalauréat"><span class="strip"></span>
+        <img src="assets/bac-affiche.webp" alt="Affiche Baccalauréat : « Une lettre. Tout le monde écrit. STOP ! » Captures du jeu — la grille de réponses, l'écran de victoire en duel et le classement des ligues" loading="lazy"></a>
+      <div class="wbody">
+        <div class="pills"><span>Multijoueur temps réel</span><span>WebSocket</span><span>Expo</span><span>Node.js</span></div>
+        <h3>Baccalauréat</h3>
+        <p class="desc">Le petit bac en ligne, multijoueur et en temps réel. Une lettre tombe, chacun
+        remplit ses catégories, le premier crie STOP. Parties entre amis par code ou QR, duels classés
+        avec ligues de Bronze à Légende, groupes de discussion, stickers et chat vocal. Les réponses
+        sont jugées contre un dictionnaire de 2,3 millions de mots, complété par une vérification en
+        ligne et le vote des joueurs.</p>
+        <p class="role"><b>Mon rôle :</b> fondateur. Conception et développement complet — serveur de jeu
+        temps réel (WebSocket, SQLite), application mobile Expo / React Native, duels classés, et mise
+        en production. En cours de publication sur les stores.</p>
+        <div class="facts"><div><b>23k</b> lignes</div><div><b>133</b> tests automatisés</div><div><b>2,3 M</b> mots</div></div>
+        <div class="wlink"><a href="https://bac-ivoire.onrender.com">Jouer au jeu <span class="arr">↗</span></a></div>
+      </div>
+    </article>
+
     <article class="work" style="--c:var(--mg)">
       <div class="shot"><span class="strip"></span><span class="chip">Web · Santé</span>
         <img src="assets/shot-cimbba-showroom.png" alt="Site CIMBBA : showroom de matériel médical" loading="lazy"></div>
@@ -557,7 +576,7 @@ footer{border-top:1px solid var(--line);padding-block:26px 44px;font-family:var(
       </div>
     </article>
 
-    <article class="work" style="--c:var(--vi)">
+    <article class="work" style="--c:var(--vi)" id="work-audio" hidden>
       <div class="shot"><span class="strip"></span><span class="chip">IA · Mobile</span>
         <img src="assets/shot-audio2.png" alt="Interprète audio : choix du fichier, transcription puis traduction" loading="lazy"></div>
       <div class="wbody">
@@ -571,6 +590,10 @@ footer{border-top:1px solid var(--line);padding-block:26px 44px;font-family:var(
         <p class="wlock">Capture d'interface — contenu d'exemple</p>
       </div>
     </article>
+  </div>
+
+  <div style="text-align:center;margin-top:30px">
+    <button class="btn" id="moreBtn" type="button">Voir un projet de plus <span class="arr">↓</span></button>
   </div>
 
   <p class="more-note">Deux autres projets ne figurent pas ici : une <b>plateforme de gestion pour une
@@ -645,7 +668,7 @@ footer{border-top:1px solid var(--line);padding-block:26px 44px;font-family:var(
   var sc = document.getElementById('sc');
   var lines = [
     ['$ cat poste.txt', 'data engineer & full stack — sah analytics international'],
-    ['$ ls realisations/', 'myface/  cacaovision/  cimbba/  interprete-audio/  btp/  eggs/'],
+    ['$ ls realisations/', 'myface/  cacaovision/  baccalaureat/  cimbba/  interprete-audio/  btp/  eggs/'],
     ['$ ./status --now', 'master IA obtenu — ouvert aux opportunites, Abidjan ou a distance']
   ];
   function type(txt, el, done){
@@ -695,6 +718,13 @@ footer{border-top:1px solid var(--line);padding-block:26px 44px;font-family:var(
   }
   var cm = document.getElementById('cm');
   if (cm) cm.addEventListener('click', function(){ copier(this, 'mail2'); });
+
+  var mb = document.getElementById('moreBtn');
+  if (mb) mb.addEventListener('click', function(){
+    var a = document.getElementById('work-audio');
+    if (a) { a.hidden = false; if (!rm) a.classList.add('rv'); a.scrollIntoView({block:'nearest', behavior: rm ? 'auto' : 'smooth'}); }
+    if (mb.parentNode) mb.parentNode.remove();
+  });
 
   var tt = document.getElementById('tt');
   if (tt) tt.addEventListener('click', function(){
