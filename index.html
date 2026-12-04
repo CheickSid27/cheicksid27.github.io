@@ -580,7 +580,7 @@ footer{border-top:1px solid var(--line);padding-block:26px 44px;font-family:var(
       </div>
     </article>
 
-    <article class="work" style="--c:var(--mg)">
+    <article class="work plus" style="--c:var(--mg)" hidden>
       <a class="shot" href="https://cimbba.onrender.com" aria-label="Voir le site CIMBBA"><span class="strip"></span><span class="chip">Web · Santé</span>
         <img src="assets/shot-cimbba-showroom.png" alt="Site CIMBBA : showroom de matériel médical" loading="lazy"></a>
       <div class="wbody">
@@ -594,7 +594,7 @@ footer{border-top:1px solid var(--line);padding-block:26px 44px;font-family:var(
       </div>
     </article>
 
-    <article class="work" style="--c:var(--vi)" id="work-audio" hidden>
+    <article class="work plus" style="--c:var(--vi)" id="work-audio" hidden>
       <div class="shot"><span class="strip"></span><span class="chip">IA · Mobile</span>
         <img src="assets/shot-audio2.png" alt="Interprète audio : choix du fichier, transcription puis traduction" loading="lazy"></div>
       <div class="wbody">
@@ -611,11 +611,10 @@ footer{border-top:1px solid var(--line);padding-block:26px 44px;font-family:var(
   </div>
 
   <div style="text-align:center;margin-top:30px">
-    <button class="btn" id="moreBtn" type="button">Voir un projet de plus <span class="arr">↓</span></button>
+    <button class="btn" id="moreBtn" type="button">Voir 2 projets de plus <span class="arr">↓</span></button>
   </div>
 
-  <p class="more-note">Deux autres projets ne figurent pas ici : une <b>plateforme de gestion pour une
-  entreprise de BTP</b>, sous accord de confidentialité, et un travail universitaire de groupe sur la
+  <p class="more-note">Un autre projet ne figure pas ici : un travail universitaire de groupe sur la
   <b>classification d'œufs par deep learning</b>. Je peux en parler en entretien.</p>
 </div></section>
 
@@ -739,8 +738,9 @@ footer{border-top:1px solid var(--line);padding-block:26px 44px;font-family:var(
 
   var mb = document.getElementById('moreBtn');
   if (mb) mb.addEventListener('click', function(){
-    var a = document.getElementById('work-audio');
-    if (a) { a.hidden = false; if (!rm) a.classList.add('rv'); a.scrollIntoView({block:'nearest', behavior: rm ? 'auto' : 'smooth'}); }
+    var cach = document.querySelectorAll('.work.plus');
+    cach.forEach(function(a){ a.hidden = false; if (!rm) a.classList.add('rv'); });
+    if (cach[0]) cach[0].scrollIntoView({block:'nearest', behavior: rm ? 'auto' : 'smooth'});
     if (mb.parentNode) mb.parentNode.remove();
   });
 
