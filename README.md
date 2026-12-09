@@ -1,6 +1,6 @@
 # cheicksid27.github.io
 
-Portfolio de Cheick Abdramane Sidibé — Data Engineer & Développeur Full Stack.
+Portfolio de Cheick Abdramane Sidibé — Ingénieur IA & Développeur Full Stack.
 
 Site statique, aucune dépendance, aucune étape de construction.
 Publié par GitHub Pages depuis la branche `main`.
