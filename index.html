@@ -927,6 +927,19 @@ html.intro-on,html.intro-on body{overflow:hidden}
       var c = cartes[idx];
       if (rm) { idx = (idx + (dir < 0 ? 1 : -1) + n) % n; rendre(false); return; }
       anime = true;
+      if (dir > 0) {
+        // projet precedent : sa carte revient par la droite et se pose sur le paquet
+        idx = (idx - 1 + n) % n;
+        var v = cartes[idx], tv = v.style.transform;
+        rendre(true);
+        v.style.transition = 'none'; v.style.transform = tv; v.style.opacity = 1;
+        if (!(dx > 0)) { v.style.transform = 'translate(130%,0) rotate(13deg) scale(.95)'; v.style.opacity = 0; }
+        v.getBoundingClientRect();
+        v.style.transition = 'transform .42s cubic-bezier(.22,.8,.3,1), opacity .3s';
+        v.style.transform = pose(idx); v.style.opacity = 1;
+        setTimeout(function(){ anime = false; }, 430);
+        return;
+      }
       c.style.transition = 'transform .38s ease-in, opacity .38s ease-in';
       c.style.transform = 'translate(' + (dir * 130) + '%,0) rotate(' + (dir * 13) + 'deg) scale(.95)';
       c.style.opacity = 0;
@@ -966,6 +979,13 @@ html.intro-on,html.intro-on body{overflow:hidden}
     deck.addEventListener('pointermove', function(e){
       if (!prend) return;
       dx = e.clientX - x0;
+      if (dx > 0) {
+        var pv = cartes[(idx - 1 + n) % n];
+        pv.style.transition = 'none'; pv.style.zIndex = n + 1; pv.style.opacity = 1;
+        pv.style.transform = 'translate(calc(130% - ' + (dx * 1.6) + 'px),0) rotate(' + Math.max(0, 13 - dx * .1).toFixed(2) + 'deg) scale(.95)';
+        dessus.style.transform = pose(idx);
+        return;
+      }
       dessus.style.transform = 'translate(' + dx + 'px,0) rotate(' + (dx * .035).toFixed(2) + 'deg) scale(1)';
     });
     function lacher(){
@@ -973,8 +993,10 @@ html.intro-on,html.intro-on body{overflow:hidden}
       prend = false;
       deck.classList.remove('prend');
       try { deck.releasePointerCapture(pid); } catch (err) {}
-      if (Math.abs(dx) > 90) envoler(dx < 0 ? -1 : 1);
+      if (dx > 60) envoler(1);
+      else if (dx < -90) envoler(-1);
       else {
+        rendre(true);
         dessus.style.transition = 'transform .35s cubic-bezier(.22,.8,.3,1)';
         dessus.style.transform = pose(idx);
       }
@@ -983,6 +1005,13 @@ html.intro-on,html.intro-on body{overflow:hidden}
     deck.addEventListener('dragstart', function(e){ e.preventDefault(); });
     deck.addEventListener('pointerup', lacher);
     deck.addEventListener('pointercancel', lacher);
+
+    var roue = 0;
+    deck.addEventListener('wheel', function(e){
+      if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+      e.preventDefault(); roue += e.deltaX;
+      if (!anime && Math.abs(roue) > 60) { envoler(roue > 0 ? -1 : 1); roue = 0; }
+    }, {passive:false});
 
     deck.addEventListener('keydown', function(e){
       if (e.key === 'ArrowRight') { e.preventDefault(); envoler(-1); }
